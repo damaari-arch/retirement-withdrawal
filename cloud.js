@@ -8,7 +8,7 @@
   const $=id=>document.getElementById(id);
   const numeric=['current','start','end','roth','rr','ra','rt','non','nr','na','nt','tax'];
   let session=null,revision=null,ready=false,busy=false,dirty=false,conflict=false,timer=null,refreshPromise=null,remember=false;
-  let lastSaved=null,notice='Local mode � sign in to sync';
+  let lastSaved=null,notice='Local mode · sign in to sync';
   const stateEq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   function stored(storage){try{return JSON.parse(storage.getItem(SESSION))}catch{return null}}
   function clearStored(){for(const st of [localStorage,sessionStorage])try{st.removeItem(SESSION)}catch{}}
@@ -62,13 +62,13 @@
     if(!session||busy)return;
     if(interactive&&dirty&&!confirm('Replace unsaved calculator inputs with the cloud copy?'))return;
     const initial=snapshot(),wasReady=ready;
-    busy=true;status('Loading cloud assumptions.');
+    busy=true;status('Loading cloud assumptions…');
     try{const r=await fetchRow();if(r){const data=normalize(r.state);if(!data)throw Error('Saved assumptions are invalid.');
       revision=r.revision;lastSaved=data;ready=true;
       const now=snapshot(),editedDuringLoad=!stateEq(now,initial),guestEdited=!wasReady&&!stateEq(initial,normalize(defaultState()));
-      if(editedDuringLoad||(guestEdited&&!interactive&&!confirm('Load the existing cloud assumptions instead of the inputs currently on this device?'))){dirty=true;conflict=true;status('Cloud copy available � Load or Replace cloud');}
+      if(editedDuringLoad||(guestEdited&&!interactive&&!confirm('Load the existing cloud assumptions instead of the inputs currently on this device?'))){dirty=true;conflict=true;status('Cloud copy available · Load or Replace cloud');}
       else{applyState(data);dirty=false;conflict=false;status('Cloud synced');}
-    }else{revision=null;lastSaved=null;dirty=true;ready=true;conflict=false;status('No cloud copy yet � Save to create one');}}
+    }else{revision=null;lastSaved=null;dirty=true;ready=true;conflict=false;status('No cloud copy yet · Save to create one');}}
     catch(e){ready=false;status('Cloud load failed: '+e.message)}finally{busy=false;updateUI()}
   }
   async function sync(explicit=false){
@@ -76,11 +76,11 @@
     if(conflict&&!explicit)return;
     if(conflict&&explicit&&!confirm('Replace the newer cloud assumptions with the inputs on this device?'))return;
     const data=snapshot();if(!data){status('Complete valid inputs before saving');return;}
-    busy=true;status('Saving.');
+    busy=true;status('Saving…');
     try{
       if(conflict&&explicit){const r=await fetchRow();revision=r?.revision??null;}
       const row=await writeRow(data,revision);
-      if(!row){conflict=true;dirty=true;status('Cloud changed on another device � Load or Replace cloud');return;}
+      if(!row){conflict=true;dirty=true;status('Cloud changed on another device · Load or Replace cloud');return;}
       revision=row.revision;lastSaved=data;conflict=false;dirty=!stateEq(snapshot(),data);status(dirty?'Unsaved changes':'Cloud synced');
     }catch(e){status('Save failed: '+e.message)}finally{busy=false;updateUI();if(dirty&&!conflict&&lastSaved&&snapshot()&&!stateEq(snapshot(),data))queue();}
   }
@@ -89,19 +89,19 @@
   $('cloud-login-toggle').addEventListener('click',()=>$('cloud-form').classList.toggle('hidden'));
   $('cloud-form').addEventListener('submit',async e=>{
     e.preventDefault();if(busy)return;const email=$('cloud-email').value.trim(),password=$('cloud-password').value;if(!email||!password)return;
-    busy=true;status('Signing in.');try{const s=await request('/auth/v1/token?grant_type=password','POST',{email,password});if(!s.access_token||!s.user?.id)throw Error('Invalid sign-in response.');remember=$('cloud-remember').checked;saveSession(s);$('cloud-password').value='';$('cloud-form').classList.add('hidden');ready=false;dirty=false;conflict=false;revision=null;lastSaved=null;}
+    busy=true;status('Signing in…');try{const s=await request('/auth/v1/token?grant_type=password','POST',{email,password});if(!s.access_token||!s.user?.id)throw Error('Invalid sign-in response.');remember=$('cloud-remember').checked;saveSession(s);$('cloud-password').value='';$('cloud-form').classList.add('hidden');ready=false;dirty=false;conflict=false;revision=null;lastSaved=null;}
     catch(e){status('Sign-in failed: '+e.message)}finally{busy=false;updateUI()}
     if(session)await loadCloud();
   });
   $('cloud-forgot').addEventListener('click',async()=>{
     const email=$('cloud-email').value.trim();if(!email){status('Enter your email first');return;}if(busy)return;
-    busy=true;status('Requesting password reset.');try{await request('/auth/v1/recover?redirect_to='+encodeURIComponent(RECOVERY),'POST',{email});status('Check email. The link opens WOD Trainer to reset your shared password.');}catch(e){status('Reset request failed: '+e.message)}finally{busy=false;updateUI();}
+    busy=true;status('Requesting password reset…');try{await request('/auth/v1/recover?redirect_to='+encodeURIComponent(RECOVERY),'POST',{email});status('Check email. The link opens WOD Trainer to reset your shared password.');}catch(e){status('Reset request failed: '+e.message)}finally{busy=false;updateUI();}
   });
   $('cloud-save').addEventListener('click',()=>sync(true));$('cloud-load').addEventListener('click',()=>loadCloud(true));
   $('cloud-logout').addEventListener('click',async()=>{
     if(busy||!session)return;if(dirty&&!confirm('Sign out without saving the current inputs?'))return;
     clearTimeout(timer);busy=true;try{await request('/auth/v1/logout?scope=local','POST',undefined,await token());}catch{}
-    saveSession(null);ready=false;revision=null;lastSaved=null;dirty=false;conflict=false;busy=false;applyState(defaultState());status('Signed out � local mode');
+    saveSession(null);ready=false;revision=null;lastSaved=null;dirty=false;conflict=false;busy=false;applyState(defaultState());status('Signed out · local mode');
   });
   document.addEventListener('input',e=>{if(e.target===baseYearInput||e.target.closest('.person'))changed()});
   document.addEventListener('change',e=>{if(e.target===baseYearInput||e.target.closest('.person'))changed()});
@@ -111,4 +111,3 @@
   try{session=stored(localStorage);remember=!!session;if(!session)session=stored(sessionStorage);if(!session?.user?.id||!session?.access_token)session=null;}catch{session=null;}
   updateUI();if(session)loadCloud();
 })();
-
