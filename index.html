@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement Withdrawal Calculator</title><meta name="theme-color" content="#f3f6f8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Retirement"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{--ink:#172b38;--muted:#64747f;--line:#dce4e9;--paper:#fff;--bg:#f3f6f8;--navy:#173b50;--blue:#2178a0;--green:#117d73;--danger:#a82f38}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:30px 24px 48px}h1{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-1.1px;margin:0 0 8px}h2{font-size:21px;margin:0;letter-spacing:-.4px}h3{font-size:16px;margin:0}p{margin:0}button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:white;padding:10px 15px;border-radius:8px;font-weight:650;color:var(--navy)}button:hover{background:#eaf2f5}.btn-primary{background:var(--navy);color:white;border-color:var(--navy)}.btn-primary:hover{background:#24566f}header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:24px}.sub{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 3px 16px #1d384407;margin-bottom:18px}.person-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.person-title input{max-width:250px;font-size:20px;font-weight:700;padding:7px 9px;letter-spacing:-.4px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.account{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fafcfd}.account.roth{border-top:3px solid var(--green)}.account.nonroth{border-top:3px solid var(--blue)}.account h3{margin-bottom:12px}.account .fields{display:grid;grid-template-columns:1fr;gap:12px}label{display:block;font-size:12px;font-weight:650;color:#506371;letter-spacing:.1px;margin-bottom:5px}input,select{width:100%;background:white;border:1px solid #cad6df;color:var(--ink);border-radius:7px;padding:10px 11px;min-width:0}input:focus,select:focus{outline:2px solid #9acbdc;outline-offset:1px}.input-wrap{position:relative}.input-wrap.money input{padding-left:25px}.input-wrap.money:before{content:'$';position:absolute;left:11px;top:10px;color:var(--muted)}.input-wrap.percent input{padding-right:27px}.input-wrap.percent:after{content:'%';position:absolute;right:10px;top:10px;color:var(--muted)}.priority{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:16px}.priority-note{font-size:13px;color:var(--muted);margin-top:7px}.results{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.result-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpi{border-radius:10px;padding:15px 17px;background:#edf5f7;color:var(--navy)}.kpi.main{background:var(--navy);color:white}.kpi-label{font-size:12px;font-weight:600;opacity:.82}.kpi-value{font-variant-numeric:tabular-nums;font-size:clamp(24px,4vw,35px);font-weight:750;letter-spacing:-.8px;line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.table-wrap{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:650}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{font-weight:700;border-bottom:0}.error{background:#fff0f0;color:var(--danger);padding:12px 14px;border-radius:8px;font-weight:600}.chart-area{margin-top:22px}.chart-area h3{margin:0 0 10px}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted);margin-top:6px}.dot{width:10px;height:10px;border-radius:100%;display:inline-block;margin-right:5px}canvas{width:100%;height:225px;display:block}.foot{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0 0}.household{border-top:4px solid var(--green)}.hidden{display:none!important}.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.summary-table{table-layout:auto}.summary-foot{font-size:13px;color:var(--muted);margin-top:12px}.disclosure{color:var(--muted);font-size:13px;padding:0 4px}.timeline td:first-child{white-space:normal}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}@media(max-width:650px){main{padding:20px 12px 30px}header{display:block}.actions{justify-content:flex-start;margin-top:15px}.panel{padding:16px}.grid{grid-template-columns:1fr 1fr}.grid>div:first-child{grid-column:1/-1}.accounts{gap:10px}.account{padding:12px}.priority{grid-template-columns:1fr}.person-title input{max-width:190px}.kpi{padding:12px}.kpi-value{font-size:25px}th,td{padding:9px 6px}canvas{height:190px}}@media(max-width:365px){.accounts,.kpis{grid-template-columns:1fr}}
+
+/* Compact, touch-friendly calculator layout */
+main{max-width:850px;padding:20px 18px 32px}
+header{align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:clamp(23px,3.5vw,29px);letter-spacing:-.7px;margin:0}
+h2{font-size:19px}
+button{padding:7px 10px;font-size:13px;white-space:nowrap}
+button:disabled{opacity:.48;cursor:default}
+.actions{gap:6px}
+.panel{padding:15px;margin-bottom:12px;border-radius:11px}
+.person-title{margin-bottom:10px}
+.person-title input{max-width:185px;padding:4px 7px;font-size:18px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) 135px;gap:8px;align-items:center}
+.grid .field-row{grid-template-columns:minmax(0,1fr) 56px;gap:5px}
+label{font-size:13px;line-height:1.2;margin:0;letter-spacing:0}
+input,select{padding:5px 8px;font-size:16px;line-height:1.25;border-radius:6px;min-height:34px}
+input[data-key]:not([data-key=name]){text-align:right;font-variant-numeric:tabular-nums}
+.input-wrap.money input{padding-left:20px}
+.input-wrap.money:before{left:8px;top:7px;font-size:14px}
+.input-wrap.percent input{padding-right:22px}
+.input-wrap.percent:after{right:7px;top:7px;font-size:14px}
+.accounts{gap:10px;margin:12px 0}
+.account{padding:10px 12px;border-radius:8px}
+.account h3{margin-bottom:7px}
+.account .fields{gap:5px}
+.priority{display:block}
+.priority .field-row{grid-template-columns:minmax(0,1fr) 175px;max-width:350px}
+.priority select{font-size:15px}
+.priority-note{font-size:12px;margin-top:5px}
+.results{margin-top:14px;padding-top:12px}
+.result-heading{margin-bottom:8px}
+.kpis{gap:8px}
+.kpi{padding:10px 12px;border-radius:8px}
+.kpi-value{font-size:clamp(23px,4.5vw,30px);margin-top:2px}
+.table-wrap{margin-top:8px}
+table{font-size:13px}
+th,td{padding:7px 5px}
+.chart-area{margin-top:13px}
+.chart-area h3{margin-bottom:5px}
+canvas{height:195px}
+.foot{margin-top:8px}
+.summary-foot{margin-top:8px}
+@media(max-width:690px){
+ main{padding:13px 9px 24px}
+ header{display:block;margin-bottom:10px}
+ .actions{justify-content:flex-start;margin-top:8px}
+ .panel{padding:11px}
+ .person-title{margin-bottom:8px}
+ .grid{grid-template-columns:1fr;gap:5px}
+ .grid>div:first-child{grid-column:auto}
+ .grid .field-row{grid-template-columns:minmax(0,1fr) 135px;gap:8px}
+ .accounts{grid-template-columns:1fr;gap:7px;margin:10px 0}
+ .account{padding:8px 10px}
+ .field-row{grid-template-columns:minmax(0,1fr) 135px}
+ .priority .field-row{max-width:none;grid-template-columns:minmax(0,1fr) 157px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .kpi{padding:9px 10px}
+ .kpi-value{font-size:clamp(20px,6vw,27px)}
+ .kpi-label{font-size:11px}
+ table{font-size:12px}
+ th,td{padding:6px 3px}
+ th{white-space:normal;line-height:1.2;font-size:11px}
+ canvas{height:165px}
+ .foot,.disclosure{font-size:11px}
+}
+@media(max-width:340px){.field-row,.grid .field-row{grid-template-columns:minmax(0,1fr) 120px}.priority .field-row{grid-template-columns:minmax(0,1fr) 145px}.kpi-value{font-size:20px}}
+
+.withdrawal-group+.withdrawal-group{margin-top:10px}
+.result-label{font-size:13px;font-weight:700;margin-bottom:5px;color:var(--navy)}
+.result-detail{font-size:11px;font-weight:500;color:var(--muted);margin-left:5px}
+.kpi.net{background:#117d73;color:white}
+.kpi.net-light{background:#e7f4f1;color:#155b55}
+.priority{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.priority .field-row{max-width:none;grid-template-columns:minmax(0,1fr) 154px}
+.priority .field-row:nth-child(2){grid-template-columns:minmax(0,1fr) 135px}
+.household-results{margin-top:12px}
+@media(max-width:690px){.priority{grid-template-columns:1fr;gap:5px}.priority .field-row{grid-template-columns:minmax(0,1fr) 157px}.priority .field-row:nth-child(2){grid-template-columns:minmax(0,1fr) 135px}}
+
+.base-year{padding-top:9px;padding-bottom:9px}
+.base-year .field-row{max-width:290px;grid-template-columns:minmax(0,1fr) 95px}
+.base-year input{text-align:right;font-variant-numeric:tabular-nums}
+.base-year .foot{margin-top:3px}
+.timeline-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.unit-toggle{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.unit-toggle button{border:0;border-radius:0;padding:6px 9px;background:#f6f9fa}
+.unit-toggle button[aria-pressed="true"]{background:var(--navy);color:white}
+.phase-table{table-layout:fixed;width:100%;font-variant-numeric:tabular-nums}
+.phase-table th:first-child{width:48%}
+.phase-table th:nth-child(2),.phase-table th:nth-child(3){width:26%}
+.phase-table td{vertical-align:middle;white-space:normal}
+.phase-table tbody tr:last-child td{font-weight:inherit}
+.phase-table tbody tr:last-child .phase-date{font-weight:650}
+.phase-date{font-weight:650;line-height:1.25}
+.phase-source{font-size:11px;color:var(--muted);line-height:1.25;margin-top:3px;overflow-wrap:anywhere}
+.phase-table td:nth-child(3){color:var(--green);font-weight:650!important}
+@media(max-width:690px){.base-year .field-row{max-width:none;grid-template-columns:minmax(0,1fr) 135px}.timeline-heading h2{font-size:17px}.unit-toggle button{padding:5px 7px;font-size:12px}.phase-table th:first-child{width:46%}.phase-table th:nth-child(2),.phase-table th:nth-child(3){width:27%}.phase-source{font-size:10.5px}}
+.kpi{text-align:center}
+
+.sensitivity-table{font-variant-numeric:tabular-nums;table-layout:fixed}
+.sensitivity-table th{white-space:normal;overflow-wrap:anywhere}
+.sensitivity-table td{white-space:normal}
+.sensitivity-table tbody tr:last-child td{font-weight:inherit}
+.sensitivity-table tbody tr:first-child td{font-weight:700;background:#f3f7f9}
+.sensitivity-table .not-feasible{font-size:11px;color:var(--danger)}
+@media(max-width:690px){.sensitivity-table th:first-child{width:29%}.sensitivity-table th,.sensitivity-table td{padding:7px 3px}}
+.priority.tax-only{display:block}.priority.tax-only .field-row{max-width:350px;grid-template-columns:minmax(0,1fr) 135px}@media(max-width:690px){.priority.tax-only .field-row{max-width:none}}
+
+.cloud-panel{padding:10px 12px}
+.cloud-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cloud-status{font-size:13px;font-weight:650}
+.cloud-email{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.cloud-actions{display:flex;gap:5px;flex-wrap:wrap}
+#cloud-form{margin-top:10px;display:grid;gap:7px;max-width:440px}
+#cloud-form .field-row{grid-template-columns:95px minmax(0,1fr)}
+.remember{display:flex;align-items:center;gap:6px}
+.remember input{width:16px;min-height:16px;accent-color:var(--navy)}
+</style>
+</head>
+<body><main>
+<header><div><h1>Retirement Withdrawal Calculator</h1></div><div class="actions"><button id="reset">Reset example</button><button class="btn-primary" id="add">+ Add second person</button></div></header><section class="panel cloud-panel"><div class="cloud-top"><div><div class="cloud-status" id="cloud-status" role="status">Local mode � sign in to sync</div><div id="cloud-email-label" class="cloud-email"></div></div><button id="cloud-login-toggle" type="button">Account</button><div id="cloud-actions" class="cloud-actions hidden"><button id="cloud-save" type="button">Save</button><button id="cloud-load" type="button">Load</button><button id="cloud-logout" type="button">Sign out</button></div></div><form id="cloud-form" class="hidden"><div class="field-row"><label for="cloud-email">Email</label><input id="cloud-email" type="email" autocomplete="username" required></div><div class="field-row"><label for="cloud-password">Password</label><input id="cloud-password" type="password" autocomplete="current-password" required></div><label class="remember"><input id="cloud-remember" type="checkbox"> Remember on this device</label><div class="cloud-actions"><button id="cloud-signin" class="btn-primary" type="submit">Sign in</button><button id="cloud-forgot" type="button">Forgot password</button></div></form></section>
+<section class="panel base-year"><div class="field-row"><label for="base-year">Base year</label><input type="number" id="base-year" inputmode="numeric" min="1900" max="2200" step="1" aria-describedby="year-note"></div><p id="year-note" class="foot">Current ages are measured at the start of this year.</p></section><div id="people"></div><section id="household" class="panel household hidden" aria-live="polite"></section><section id="timeline" class="panel" aria-live="polite"></section><section id="sensitivity" class="panel" aria-live="polite"></section>
+<p class="disclosure">Amounts are nominal, before fees. Estimated tax rates apply only to non-Roth withdrawals; Roth withdrawals are treated as tax-free for modeling purposes. Non-Roth withdrawals are prioritized. Returns are constant annual effective rates, compounded monthly. Withdrawals occur at month-end; no additions are made during withdrawals.</p>
+</main>
+<script>
+const fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const dollars = x => fmt.format(Math.abs(x)<0.005?0:x);
+const defaults = (i) => i===0 ? {name:'Person 1',current:55,start:65,end:95,roth:500000,rr:7,ra:0,rt:100000,non:1500000,nr:6,na:0,nt:150000,priority:'non',tax:25} : {name:'Person 2',current:53,start:65,end:95,roth:250000,rr:7,ra:0,rt:50000,non:750000,nr:6,na:0,nt:100000,priority:'non',tax:25};
+const esc = t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const people=document.getElementById('people');
+const baseYearInput=document.getElementById('base-year');const defaultYear=new Date().getFullYear();baseYearInput.value=defaultYear;let timelineUnit='monthly';
+function groupMoney(value){const raw=String(value).replace(/,/g,"");const parts=raw.split(".");return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",")+(parts.length>1?"."+parts.slice(1).join("."):"");}
+function parseMoney(value){const raw=String(value).trim().replace(/,/g,"").replace(/^\$/,"");return /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(raw)?Number(raw):NaN;}
+function formatMoneyInput(e){const input=e.target;if(!input.matches("[data-money]"))return;const before=input.value,caret=input.selectionStart??before.length;const right=before.slice(caret).replace(/,/g,"").length;const next=groupMoney(before.replace(/^\$/,""));if(next===before)return;input.value=next;let p=next.length,count=0;while(p>0&&count<right){p--;if(next[p]!==",")count++;}input.setSelectionRange(p,p);}
+function field(id,key,label,value,type='plain',min=0,max='',step='any'){
+ const inputId=`p${id}-${key}`;const money=type==='money';return `<div class="field-row"><label for="${inputId}">${label}</label><div class="input-wrap ${type}"><input id="${inputId}" data-key="${key}" type="${money?'text':'number'}" value="${money?groupMoney(String(value)):value}" ${money?'data-money="true"':''} min="${min}" ${max!==''?`max="${max}"`:''} step="${step}" inputmode="decimal"></div></div>`;
+}
+function addPerson(i){
+ const d=defaults(i),s=document.createElement('section');s.className='panel person';s.dataset.person=i;
+ s.innerHTML=`<div class="person-title"><input type="text" aria-label="Person name" data-key="name" maxlength="40" value="${d.name}">${i===1?'<button class="remove" type="button">Remove</button>':''}</div>
+ <div class="grid">${field(i,'current','Current age',d.current,'plain',0,120,1)}${field(i,'start','Withdrawal start age',d.start,'plain',0,120,1)}${field(i,'end','Withdrawal end age',d.end,'plain',1,120,1)}</div>
+ <div class="accounts"><div class="account roth"><h3>Roth</h3><div class="fields">${field(i,'roth','Current balance',d.roth,'money')}${field(i,'rr','Annual return',d.rr,'percent',-99,100,0.1)}${field(i,'ra','Annual additions',d.ra,'money')}${field(i,'rt','Desired ending balance',d.rt,'money')}</div></div><div class="account nonroth"><h3>Non-Roth</h3><div class="fields">${field(i,'non','Current balance',d.non,'money')}${field(i,'nr','Annual return',d.nr,'percent',-99,100,0.1)}${field(i,'na','Annual additions',d.na,'money')}${field(i,'nt','Desired ending balance',d.nt,'money')}</div></div></div>
+ <div class="priority tax-only">${field(i,'tax','Estimated tax rate',d.tax,'percent',0,100,0.1)}</div>
+ <div class="results" aria-live="polite"></div>`;
+ people.appendChild(s);s.addEventListener('input',e=>{formatMoneyInput(e);render()});s.addEventListener('change',render);s.querySelector('.remove')?.addEventListener('click',()=>{s.remove();document.getElementById('add').disabled=false;render()});
+}
+function readPerson(s){const d={priority:'non'};s.querySelectorAll('[data-key]').forEach(e=>d[e.dataset.key]=e.dataset.money?parseMoney(e.value):e.type==='number'?(e.value.trim()===''?NaN:Number(e.value)):e.value);return d;}
+function model(d){
+ let nums=[d.current,d.start,d.end,d.roth,d.non,d.rr,d.nr,d.rt,d.nt,d.ra,d.na,d.tax];
+ if(nums.some(x=>!Number.isFinite(x)))return {error:'Please complete every numeric input.'};
+ if(![d.current,d.start,d.end].every(Number.isInteger)||d.current<0||d.start<d.current||d.end<=d.start||d.end>120)return {error:'Enter whole ages: current age � start age < end age (up to 120).'};
+ if(d.tax<0||d.tax>100)return {error:'Estimated tax rate must be between 0% and 100%.'};
+ if([d.roth,d.non,d.rt,d.nt,d.ra,d.na].some(x=>x<0)||[d.rr,d.nr].some(x=>x<=-100||x>100))return {error:'Balances and additions must be nonnegative; annual returns must be greater than -100% and no more than 100%.'};
+ const pre=(d.start-d.current)*12,n=(d.end-d.start)*12,rate=[Math.pow(1+d.rr/100,1/12),Math.pow(1+d.nr/100,1/12)],opening=[d.roth,d.non],target=[d.rt,d.nt],monthlyAdd=[d.ra/12,d.na/12];
+ function balanceAt(month,j){const growth=Math.pow(rate[j],month),annuity=Math.abs(rate[j]-1)<1e-12?month:Math.expm1(month*Math.log(rate[j]))/(rate[j]-1);return opening[j]*growth+monthlyAdd[j]*annuity;}
+ const start=opening.map((_,j)=>balanceAt(pre,j));
+ const floor=target.map((x,j)=>x/Math.pow(rate[j],n));
+ if([...start,...floor].some(x=>!Number.isFinite(x)))return {error:'Inputs are too large or extreme to calculate reliably.'};
+ if(start.some((x,j)=>x+1e-9<floor[j]))return {error:'One or both desired ending balances cannot be reached, even with no withdrawals. Adjust the inputs.'};
+ // Calculate only the surplus above the present value of each protected ending balance.
+ // The protected reserve and surplus compound separately, avoiding repeated subtraction of large balances.
+ const caps=start.map((x,j)=>Math.max(0,x-floor[j]));
+ function paymentFactor(q){const r=q-1;if(r===0)return 1/n;return r/(-Math.expm1(-n*Math.log(q)));}
+ const order=d.priority==='roth'?[0,1]:[1,0];
+ function sim(monthly,record=false){
+   const surplus=caps.slice(),draws=[0,0],monthDraws=record?[]:null;
+   for(let m=1;m<=n;m++){
+     let left=monthly;const thisMonth=record?[0,0]:null;
+     for(let j=0;j<2;j++){surplus[j]*=rate[j];if(!Number.isFinite(surplus[j]))return {ok:false};}
+     for(const j of order){
+       const take=Math.min(left,Math.max(0,surplus[j]));
+       surplus[j]-=take;left-=take;draws[j]+=take;if(record)thisMonth[j]+=take;
+     }
+     if(left>0)return {ok:false};
+     if(record)monthDraws.push(thisMonth);
+   }
+   return {ok:true,end:target.map((x,j)=>x+surplus[j]),remainingSurplus:surplus,draws,monthDraws};
+ }
+ const totalCapacity=caps[0]+caps[1];
+ let low=0,high=0;
+ if(totalCapacity>0){
+   // Pooling all available assets at the higher return gives a valid upper bound.
+   high=totalCapacity*paymentFactor(Math.max(...rate));
+   if(!Number.isFinite(high))return {error:'Inputs are too large to calculate reliably.'};
+   high=Math.max(high,1e-9);
+   // Explicitly verify that the upper bound is infeasible before bisecting.
+   for(let j=0;j<64&&sim(high).ok;j++){high*=2;if(!Number.isFinite(high))return {error:'Withdrawal solver could not establish a reliable upper bound.'};}
+   if(sim(high).ok)return {error:'Withdrawal solver could not establish a reliable upper bound.'};
+   for(let j=0;j<220;j++){const mid=low+(high-low)/2;if(mid===low||mid===high)break;if(sim(mid).ok)low=mid;else high=mid;}
+ }
+ const monthly=low,res=sim(monthly,true);
+ if(!res.ok)return {error:'Calculation was unable to converge.'};
+ const maxEndingDifference=Math.max(...res.end.map((x,j)=>Math.abs(x-target[j])),...res.remainingSurplus.map(Math.abs));
+ // Never report an apparently successful maximum if a target failed reconciliation.
+ if(!Number.isFinite(maxEndingDifference)||maxEndingDifference>0.01)return {error:'Ending-balance validation failed. The inputs may be too extreme to calculate precisely; adjust assumptions.'};
+ const totalDrawn=res.draws[0]+res.draws[1];
+ if(Math.abs(totalDrawn-monthly*n)>Math.max(0.01,Math.abs(monthly*n)*1e-10))return {error:'Withdrawal cash flow failed validation. Please adjust the assumptions.'};
+ const netMonthly=(res.draws[0]+res.draws[1]*(1-d.tax/100))/n;
+ return {d,monthly,annual:monthly*12,netMonthly,netAnnual:netMonthly*12,start,end:res.end,draws:res.draws,monthDraws:res.monthDraws,maxEndingDifference,pre,n};
+}
+function kpis(monthly,annual){
+ return `<div class="withdrawal-group"><div class="result-label">Projected maximum � before tax</div><div class="kpis"><div class="kpi main"><div class="kpi-label">Monthly</div><div class="kpi-value">${dollars(monthly)}</div></div><div class="kpi"><div class="kpi-label">Annualized</div><div class="kpi-value">${dollars(annual)}</div></div></div></div>`;
+}
+function individual(s,r){const el=s.querySelector('.results');if(r.error){el.innerHTML=`<div class="error">${esc(r.error)}</div>`;return;}
+ el.innerHTML=`${kpis(r.monthly,r.annual)}`;
+}
+function household(results){const el=document.getElementById('household');if(results.length!==2){el.classList.add('hidden');return}el.classList.remove('hidden');if(results.some(r=>r.error)){el.innerHTML='<h2>Household totals</h2><p class="error">Complete both people's valid inputs to calculate combined results.</p>';return;}
+ const [a,b]=results,sum=f=>results.reduce((v,r)=>v+f(r),0),overlap=Math.min(a.pre+a.n,b.pre+b.n)>Math.max(a.pre,b.pre),same=a.pre===b.pre&&a.pre+a.n===b.pre+b.n;
+ el.innerHTML=`<h2>Household totals</h2><div class="household-results">${kpis(sum(r=>r.monthly),sum(r=>r.annual))}</div><p class="foot">Sum of both individual withdrawal amounts. ${same?'Withdrawal periods coincide.':overlap?'Withdrawal periods differ; actual household income depends on which person is withdrawing.':'Withdrawal periods do not overlap; these totals are not simultaneous household income.'}</p>`;
+}
+function makePhases(results){
+ const first=Math.min(...results.map(r=>r.pre)),last=Math.max(...results.map(r=>r.pre+r.n)),phases=[];
+ for(let m=first;m<last;m++){
+  const details=results.map(r=>{const active=m>=r.pre&&m<r.pre+r.n;const draw=active?r.monthDraws[m-r.pre]:[0,0];return {active,roth:draw[0],non:draw[1],tax:r.d.tax,name:r.d.name||'Person'};});
+  const gross=details.reduce((a,d)=>a+d.roth+d.non,0),net=details.reduce((a,d)=>a+d.roth+d.non*(1-d.tax/100),0);
+  const sig=details.map(d=>[d.active?1:0,Math.round(d.roth*100),Math.round(d.non*100)].join(':')).join('|');
+  const prev=phases[phases.length-1];
+  if(prev&&prev.sig===sig){prev.last=m;prev.grossSum+=gross;prev.netSum+=net;}
+  else phases.push({first:m,last:m,grossSum:gross,netSum:net,sig,details});
+ }
+ return phases.map(p=>({...p,gross:p.grossSum/(p.last-p.first+1),net:p.netSum/(p.last-p.first+1)}));
+}
+const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function periodLabel(first,last,baseYear){
+ const a=baseYear+Math.floor(first/12),b=baseYear+Math.floor(last/12),am=first%12,bm=last%12;
+ if(am===0&&bm===11)return a===b?String(a):a+'-'+b;
+ if(first===last)return monthNames[am]+' '+a;
+ return monthNames[am]+' '+a+' - '+monthNames[bm]+' '+b;
+}
+function sourceLabel(details){
+ const parts=details.filter(d=>d.active).map(d=>{const source=d.roth>=.005&&d.non>=.005?'Roth + non-Roth':d.roth>=.005?'Roth':d.non>=.005?'Non-Roth':'No withdrawal';return details.length>1?d.name+': '+source:source;});
+ return parts.length?parts.join(' � '):'No withdrawals';
+}
+function renderTimeline(results){
+ const el=document.getElementById('timeline'),year=Number(baseYearInput.value);
+ if(!Number.isInteger(year)||year<1900||year>2200){el.innerHTML='<h2>Withdrawal timeline</h2><p class="error">Enter a valid base year (1900-2200).</p>';return;}
+ if(results.some(r=>r.error)){el.innerHTML='<h2>Withdrawal timeline</h2><p class="error">Complete the valid inputs to calculate the withdrawal periods.</p>';return;}
+ const multiplier=timelineUnit==='annual'?12:1;
+ const phases=makePhases(results);
+ const rows=phases.map(p=>`<tr><td><div class="phase-date">${periodLabel(p.first,p.last,year)}</div><div class="phase-source">${esc(sourceLabel(p.details))}</div></td><td>${dollars(p.gross*multiplier)}</td><td>${dollars(p.net*multiplier)}</td></tr>`).join('');
+ el.innerHTML=`<div class="timeline-heading"><h2>${results.length===2?'Household withdrawal timeline':'Withdrawal timeline'}</h2><div class="unit-toggle" role="group" aria-label="Withdrawal display"><button type="button" data-unit="monthly" aria-pressed="${timelineUnit==='monthly'}">Monthly</button><button type="button" data-unit="annual" aria-pressed="${timelineUnit==='annual'}">Annualized</button></div></div><div class="table-wrap"><table class="phase-table"><thead><tr><th>Period / source</th><th>Before tax</th><th>After tax</th></tr></thead><tbody>${rows}</tbody></table></div><p class="foot">Periods change when a withdrawal starts or stops, or the source changes between accounts. A partial-year transition is shown by month. Annualized amounts are monthly rates multiplied by 12, not actual payments in a partial year.</p>`;
+ el.querySelectorAll('[data-unit]').forEach(button=>button.addEventListener('click',()=>{timelineUnit=button.dataset.unit;renderTimeline(results);el.querySelector('[data-unit="'+timelineUnit+'"]')?.focus()}));
+}
+function computeSensitivity(results){
+ return [0,1,2].map(reduction=>({reduction,results:results.map(r=>reduction===0?r:model({...r.d,rr:r.d.rr-reduction,nr:r.d.nr-reduction}))}));
+}
+function renderSensitivity(results){
+ const el=document.getElementById('sensitivity');
+ if(results.some(r=>r.error)){el.innerHTML='<h2>Return sensitivity</h2><p class="foot">Complete valid inputs to calculate sensitivity.</p>';return;}
+ const scenarios=computeSensitivity(results),two=results.length===2;
+ const heads=two?results.map(r=>`<th>${esc(r.d.name||'Person')}</th>`).join('')+'<th>Combined</th>':'<th>Monthly withdrawal</th>';
+ const rows=scenarios.map(sc=>{
+  const label=sc.reduction===0?'Entered returns':'-'+sc.reduction+'%';
+  const cells=sc.results.map(r=>r.error?'<td class="not-feasible">Unavailable</td>':`<td>${dollars(r.monthly)}</td>`).join('');
+  const combined=two?(sc.results.some(r=>r.error)?'<td class="not-feasible">-</td>':`<td>${dollars(sc.results.reduce((a,r)=>a+r.monthly,0))}</td>`):'';
+  return `<tr><td>${label}</td>${cells}${combined}</tr>`;
+ }).join('');
+ el.innerHTML=`<h2>Return sensitivity</h2><div class="table-wrap"><table class="sensitivity-table"><thead><tr><th>Annual return</th>${heads}</tr></thead><tbody>${rows}</tbody></table></div><p class="foot">Monthly before-tax withdrawals if both account returns are reduced by 1 or 2 percentage points. All other inputs remain unchanged. Unavailable means ending-balance targets cannot be met or the scenario cannot be validated.${two?' Combined amounts add individual monthly rates, not necessarily concurrent income.':''}</p>`;
+}
+function render(){const sections=[...people.querySelectorAll('.person')],results=sections.map(s=>model(readPerson(s)));sections.forEach((s,i)=>individual(s,results[i]));household(results);renderTimeline(results);renderSensitivity(results);}
+document.getElementById('add').addEventListener('click',()=>{if(people.children.length<2){addPerson(1);document.getElementById('add').disabled=true;render();people.lastElementChild.scrollIntoView({behavior:'smooth',block:'start'})}});
+baseYearInput.addEventListener('input',render);
+document.getElementById('reset').addEventListener('click',()=>{baseYearInput.value=defaultYear;timelineUnit='monthly';people.innerHTML='';addPerson(0);document.getElementById('add').disabled=false;render()});
+window.addEventListener('resize',()=>render());addPerson(0);render();
+</script><script src="cloud.js?v=1"></script></body></html>
+
