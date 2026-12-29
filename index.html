@@ -125,7 +125,7 @@ canvas{height:195px}
 </style>
 </head>
 <body><main>
-<header><div><h1>Retirement Withdrawal Calculator</h1></div><div class="actions"><button id="reset">Reset example</button><button class="btn-primary" id="add">+ Add second person</button></div></header><section class="panel cloud-panel"><div class="cloud-top"><div><div class="cloud-status" id="cloud-status" role="status">Local mode � sign in to sync</div><div id="cloud-email-label" class="cloud-email"></div></div><button id="cloud-login-toggle" type="button">Account</button><div id="cloud-actions" class="cloud-actions hidden"><button id="cloud-save" type="button">Save</button><button id="cloud-load" type="button">Load</button><button id="cloud-logout" type="button">Sign out</button></div></div><form id="cloud-form" class="hidden"><div class="field-row"><label for="cloud-email">Email</label><input id="cloud-email" type="email" autocomplete="username" required></div><div class="field-row"><label for="cloud-password">Password</label><input id="cloud-password" type="password" autocomplete="current-password" required></div><label class="remember"><input id="cloud-remember" type="checkbox"> Remember on this device</label><div class="cloud-actions"><button id="cloud-signin" class="btn-primary" type="submit">Sign in</button><button id="cloud-forgot" type="button">Forgot password</button></div></form></section>
+<header><div><h1>Retirement Withdrawal Calculator</h1></div><div class="actions"><button id="reset">Reset example</button><button class="btn-primary" id="add">+ Add second person</button></div></header><section class="panel cloud-panel"><div class="cloud-top"><div><div class="cloud-status" id="cloud-status" role="status">Local mode · sign in to sync</div><div id="cloud-email-label" class="cloud-email"></div></div><button id="cloud-login-toggle" type="button">Account</button><div id="cloud-actions" class="cloud-actions hidden"><button id="cloud-save" type="button">Save</button><button id="cloud-load" type="button">Load</button><button id="cloud-logout" type="button">Sign out</button></div></div><form id="cloud-form" class="hidden"><div class="field-row"><label for="cloud-email">Email</label><input id="cloud-email" type="email" autocomplete="username" required></div><div class="field-row"><label for="cloud-password">Password</label><input id="cloud-password" type="password" autocomplete="current-password" required></div><label class="remember"><input id="cloud-remember" type="checkbox"> Remember on this device</label><div class="cloud-actions"><button id="cloud-signin" class="btn-primary" type="submit">Sign in</button><button id="cloud-forgot" type="button">Forgot password</button></div></form></section>
 <section class="panel base-year"><div class="field-row"><label for="base-year">Base year</label><input type="number" id="base-year" inputmode="numeric" min="1900" max="2200" step="1" aria-describedby="year-note"></div><p id="year-note" class="foot">Current ages are measured at the start of this year.</p></section><div id="people"></div><section id="household" class="panel household hidden" aria-live="polite"></section><section id="timeline" class="panel" aria-live="polite"></section><section id="sensitivity" class="panel" aria-live="polite"></section>
 <p class="disclosure">Amounts are nominal, before fees. Estimated tax rates apply only to non-Roth withdrawals; Roth withdrawals are treated as tax-free for modeling purposes. Non-Roth withdrawals are prioritized. Returns are constant annual effective rates, compounded monthly. Withdrawals occur at month-end; no additions are made during withdrawals.</p>
 </main>
@@ -155,9 +155,9 @@ function readPerson(s){const d={priority:'non'};s.querySelectorAll('[data-key]')
 function model(d){
  let nums=[d.current,d.start,d.end,d.roth,d.non,d.rr,d.nr,d.rt,d.nt,d.ra,d.na,d.tax];
  if(nums.some(x=>!Number.isFinite(x)))return {error:'Please complete every numeric input.'};
- if(![d.current,d.start,d.end].every(Number.isInteger)||d.current<0||d.start<d.current||d.end<=d.start||d.end>120)return {error:'Enter whole ages: current age � start age < end age (up to 120).'};
+ if(![d.current,d.start,d.end].every(Number.isInteger)||d.current<0||d.start<d.current||d.end<=d.start||d.end>120)return {error:'Enter whole ages: current age ≤ start age < end age (up to 120).'};
  if(d.tax<0||d.tax>100)return {error:'Estimated tax rate must be between 0% and 100%.'};
- if([d.roth,d.non,d.rt,d.nt,d.ra,d.na].some(x=>x<0)||[d.rr,d.nr].some(x=>x<=-100||x>100))return {error:'Balances and additions must be nonnegative; annual returns must be greater than -100% and no more than 100%.'};
+ if([d.roth,d.non,d.rt,d.nt,d.ra,d.na].some(x=>x<0)||[d.rr,d.nr].some(x=>x<=-100||x>100))return {error:'Balances and additions must be nonnegative; annual returns must be greater than −100% and no more than 100%.'};
  const pre=(d.start-d.current)*12,n=(d.end-d.start)*12,rate=[Math.pow(1+d.rr/100,1/12),Math.pow(1+d.nr/100,1/12)],opening=[d.roth,d.non],target=[d.rt,d.nt],monthlyAdd=[d.ra/12,d.na/12];
  function balanceAt(month,j){const growth=Math.pow(rate[j],month),annuity=Math.abs(rate[j]-1)<1e-12?month:Math.expm1(month*Math.log(rate[j]))/(rate[j]-1);return opening[j]*growth+monthlyAdd[j]*annuity;}
  const start=opening.map((_,j)=>balanceAt(pre,j));
@@ -206,12 +206,12 @@ function model(d){
  return {d,monthly,annual:monthly*12,netMonthly,netAnnual:netMonthly*12,start,end:res.end,draws:res.draws,monthDraws:res.monthDraws,maxEndingDifference,pre,n};
 }
 function kpis(monthly,annual){
- return `<div class="withdrawal-group"><div class="result-label">Projected maximum � before tax</div><div class="kpis"><div class="kpi main"><div class="kpi-label">Monthly</div><div class="kpi-value">${dollars(monthly)}</div></div><div class="kpi"><div class="kpi-label">Annualized</div><div class="kpi-value">${dollars(annual)}</div></div></div></div>`;
+ return `<div class="withdrawal-group"><div class="result-label">Projected maximum · before tax</div><div class="kpis"><div class="kpi main"><div class="kpi-label">Monthly</div><div class="kpi-value">${dollars(monthly)}</div></div><div class="kpi"><div class="kpi-label">Annualized</div><div class="kpi-value">${dollars(annual)}</div></div></div></div>`;
 }
 function individual(s,r){const el=s.querySelector('.results');if(r.error){el.innerHTML=`<div class="error">${esc(r.error)}</div>`;return;}
  el.innerHTML=`${kpis(r.monthly,r.annual)}`;
 }
-function household(results){const el=document.getElementById('household');if(results.length!==2){el.classList.add('hidden');return}el.classList.remove('hidden');if(results.some(r=>r.error)){el.innerHTML='<h2>Household totals</h2><p class="error">Complete both people's valid inputs to calculate combined results.</p>';return;}
+function household(results){const el=document.getElementById('household');if(results.length!==2){el.classList.add('hidden');return}el.classList.remove('hidden');if(results.some(r=>r.error)){el.innerHTML='<h2>Household totals</h2><p class="error">Complete both people’s valid inputs to calculate combined results.</p>';return;}
  const [a,b]=results,sum=f=>results.reduce((v,r)=>v+f(r),0),overlap=Math.min(a.pre+a.n,b.pre+b.n)>Math.max(a.pre,b.pre),same=a.pre===b.pre&&a.pre+a.n===b.pre+b.n;
  el.innerHTML=`<h2>Household totals</h2><div class="household-results">${kpis(sum(r=>r.monthly),sum(r=>r.annual))}</div><p class="foot">Sum of both individual withdrawal amounts. ${same?'Withdrawal periods coincide.':overlap?'Withdrawal periods differ; actual household income depends on which person is withdrawing.':'Withdrawal periods do not overlap; these totals are not simultaneous household income.'}</p>`;
 }
@@ -230,17 +230,17 @@ function makePhases(results){
 const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function periodLabel(first,last,baseYear){
  const a=baseYear+Math.floor(first/12),b=baseYear+Math.floor(last/12),am=first%12,bm=last%12;
- if(am===0&&bm===11)return a===b?String(a):a+'-'+b;
+ if(am===0&&bm===11)return a===b?String(a):a+'–'+b;
  if(first===last)return monthNames[am]+' '+a;
- return monthNames[am]+' '+a+' - '+monthNames[bm]+' '+b;
+ return monthNames[am]+' '+a+' – '+monthNames[bm]+' '+b;
 }
 function sourceLabel(details){
  const parts=details.filter(d=>d.active).map(d=>{const source=d.roth>=.005&&d.non>=.005?'Roth + non-Roth':d.roth>=.005?'Roth':d.non>=.005?'Non-Roth':'No withdrawal';return details.length>1?d.name+': '+source:source;});
- return parts.length?parts.join(' � '):'No withdrawals';
+ return parts.length?parts.join(' · '):'No withdrawals';
 }
 function renderTimeline(results){
  const el=document.getElementById('timeline'),year=Number(baseYearInput.value);
- if(!Number.isInteger(year)||year<1900||year>2200){el.innerHTML='<h2>Withdrawal timeline</h2><p class="error">Enter a valid base year (1900-2200).</p>';return;}
+ if(!Number.isInteger(year)||year<1900||year>2200){el.innerHTML='<h2>Withdrawal timeline</h2><p class="error">Enter a valid base year (1900–2200).</p>';return;}
  if(results.some(r=>r.error)){el.innerHTML='<h2>Withdrawal timeline</h2><p class="error">Complete the valid inputs to calculate the withdrawal periods.</p>';return;}
  const multiplier=timelineUnit==='annual'?12:1;
  const phases=makePhases(results);
@@ -257,9 +257,9 @@ function renderSensitivity(results){
  const scenarios=computeSensitivity(results),two=results.length===2;
  const heads=two?results.map(r=>`<th>${esc(r.d.name||'Person')}</th>`).join('')+'<th>Combined</th>':'<th>Monthly withdrawal</th>';
  const rows=scenarios.map(sc=>{
-  const label=sc.reduction===0?'Entered returns':'-'+sc.reduction+'%';
+  const label=sc.reduction===0?'Entered returns':'−'+sc.reduction+'%';
   const cells=sc.results.map(r=>r.error?'<td class="not-feasible">Unavailable</td>':`<td>${dollars(r.monthly)}</td>`).join('');
-  const combined=two?(sc.results.some(r=>r.error)?'<td class="not-feasible">-</td>':`<td>${dollars(sc.results.reduce((a,r)=>a+r.monthly,0))}</td>`):'';
+  const combined=two?(sc.results.some(r=>r.error)?'<td class="not-feasible">—</td>':`<td>${dollars(sc.results.reduce((a,r)=>a+r.monthly,0))}</td>`):'';
   return `<tr><td>${label}</td>${cells}${combined}</tr>`;
  }).join('');
  el.innerHTML=`<h2>Return sensitivity</h2><div class="table-wrap"><table class="sensitivity-table"><thead><tr><th>Annual return</th>${heads}</tr></thead><tbody>${rows}</tbody></table></div><p class="foot">Monthly before-tax withdrawals if both account returns are reduced by 1 or 2 percentage points. All other inputs remain unchanged. Unavailable means ending-balance targets cannot be met or the scenario cannot be validated.${two?' Combined amounts add individual monthly rates, not necessarily concurrent income.':''}</p>`;
@@ -269,5 +269,4 @@ document.getElementById('add').addEventListener('click',()=>{if(people.children.
 baseYearInput.addEventListener('input',render);
 document.getElementById('reset').addEventListener('click',()=>{baseYearInput.value=defaultYear;timelineUnit='monthly';people.innerHTML='';addPerson(0);document.getElementById('add').disabled=false;render()});
 window.addEventListener('resize',()=>render());addPerson(0);render();
-</script><script src="cloud.js?v=1"></script></body></html>
-
+</script><script src="cloud.js?v=2"></script></body></html>
